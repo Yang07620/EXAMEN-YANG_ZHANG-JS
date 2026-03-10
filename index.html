@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXAMEN-YANG</title>
+    <style>
+        body{
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            
+        }
+
+        .container{
+            width: 100px;
+            height: 100px;
+            border: 1px solid #333;
+        }
+
+        .flex1{
+            width: 200px;
+            height: 200px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .fondo-negro{
+            background-color: black;
+            color: white;
+        }
+
+        .fondo-rojo{
+            background-color: red;
+            color: white;
+        }
+
+        .fondo-azul{
+            background-color: blue;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="flex1">
+        <input type="text" placeholder="NOM DE COLOR" id="color">
+        <button id="btn">Enviar</button>
+    </div>
+    <div id="caja" class="container"></div>
+
+    <script>
+        let inputC = document.querySelector("#color")
+        let btnC = document.querySelector("#btn")
+        let cajaC = document.querySelector("#caja")
+        console.log(inputC, btnC, cajaC)
+
+        // EX4.2
+        btnC.addEventListener("click", canvaircolor)
+
+        function canvaircolor(){
+            if (inputC.value === "rojo") {
+                console.log(inputC.value)
+                cajaC.classList.remove("fondo-azul", "fondo-negro")
+                cajaC.classList.add("fondo-rojo")
+                cajaC.innerHTML = "ROJO"
+            } else{
+                cajaC.classList.remove("fondo-rojo", "fondo-azul")
+                cajaC.classList.add("fondo-negro")
+                cajaC.innerHTML = "COLOR MAL"
+            }
+
+            if (inputC.value === "azul") {
+                console.log(inputC.value)
+                cajaC.classList.remove("fondo-rojo", "fondo-negro")
+                cajaC.classList.add("fondo-azul")
+                cajaC.innerHTML = "AZUL"
+            }
+        }
+
+        let x = 0
+
+        cajaC.addEventListener("keydown", mover)
+
+        function mover(){
+            let tecla = e.key
+            console.log(tecla)
+            if (tecla === "a") {
+                
+            }
+        }
+
+        
+        
+    </script>
+</body>
+</html>
